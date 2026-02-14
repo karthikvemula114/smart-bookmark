@@ -1,5 +1,5 @@
-// app/dashboard/page.jsx
-// Main dashboard - shows bookmarks, add form, and manages authentication
+// app/dashboard/page.tsx
+// Fixed TypeScript version
 
 'use client'
 
@@ -8,9 +8,10 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import BookmarkForm from '@/components/BookmarkForm'
 import BookmarkList from '@/components/BookmarkList'
+import { User } from '@supabase/supabase-js'
 
 export default function Dashboard() {
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
   const router = useRouter()
   const supabase = createClient()
